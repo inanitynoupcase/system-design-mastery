@@ -112,10 +112,28 @@ class StampedeTest(unittest.TestCase):
             with self.subTest(recompute=recompute), self.assertRaises(ValueError):
                 simulate_hot_key([], 10.0, recompute, "xfetch", random.Random(1))
 
+    def test_nonfinite_or_bool_recompute_raises(self) -> None:
+        for recompute in (float("nan"), float("inf"), float("-inf"), True, False):
+            with self.subTest(recompute=recompute):
+                with self.assertRaises(ValueError) as ctx:
+                    simulate_hot_key([], 10.0, recompute, "xfetch", random.Random(1))
+                self.assertIn(repr(recompute), str(ctx.exception))
+
     def test_nonpositive_beta_raises(self) -> None:
         for beta in (0.0, -1.0):
             with self.subTest(beta=beta), self.assertRaises(ValueError):
                 simulate_hot_key([], 10.0, 1.0, "xfetch", random.Random(1), beta=beta)
+
+    def test_nonfinite_or_bool_beta_raises(self) -> None:
+        for beta in (float("nan"), float("inf"), float("-inf"), True, False):
+            with self.subTest(beta=beta):
+                with self.assertRaises(ValueError) as ctx:
+                    simulate_hot_key([], 10.0, 1.0, "xfetch", random.Random(1), beta=beta)
+                self.assertIn(repr(beta), str(ctx.exception))
+
+    def test_valid_positive_recompute_and_beta_run(self) -> None:
+        result = simulate_hot_key([11.0], 10.0, 1, "naive", random.Random(1), beta=2)
+        self.assertEqual((result.db_loads, result.waited), (1, 1))
 
     def test_unknown_mode_raises(self) -> None:
         with self.assertRaises(ValueError):
