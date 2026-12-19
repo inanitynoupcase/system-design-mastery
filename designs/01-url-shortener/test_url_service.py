@@ -82,14 +82,37 @@ class RateLimitTest(unittest.TestCase):
         self.assertEqual(service.redirect("alice", code), "https://example.com/a")
 
     def test_invalid_burst_is_rejected_at_creation(self) -> None:
-        for bad_burst in (0, -3):
-            with self.assertRaises(ValueError):
-                make_service(burst=bad_burst)
+        for bad_burst in (0, -3, float("nan"), float("inf"), float("-inf"), 1.5, True, False):
+            with self.subTest(burst=bad_burst):
+                with self.assertRaises(ValueError) as ctx:
+                    make_service(burst=bad_burst)
+                self.assertIn(repr(bad_burst), str(ctx.exception))
 
     def test_invalid_rate_is_rejected_at_creation(self) -> None:
-        for bad_rate in (0, -1.5):
-            with self.assertRaises(ValueError):
-                make_service(rate=bad_rate)
+        for bad_rate in (0, -1.5, float("nan"), float("inf"), float("-inf"), True, False):
+            with self.subTest(rate=bad_rate):
+                with self.assertRaises(ValueError) as ctx:
+                    make_service(rate=bad_rate)
+                self.assertIn(repr(bad_rate), str(ctx.exception))
+
+    def test_invalid_sweep_every_is_rejected_at_creation(self) -> None:
+        clock = FakeClock()
+        cluster = CacheCluster(["cache-0"], 100, "ring")
+        codes = RandomCodes(7, random.Random(1))
+        for bad_sweep in (0, -5, float("nan"), float("inf"), float("-inf"), 1.5, True, False):
+            with self.subTest(sweep_every=bad_sweep):
+                with self.assertRaises(ValueError) as ctx:
+                    URLService(cluster, codes, burst=1, rate_per_second=1.0,
+                               clock=clock, sweep_every=bad_sweep)
+                self.assertIn(repr(bad_sweep), str(ctx.exception))
+
+    def test_valid_boundary_limiter_settings_are_accepted(self) -> None:
+        clock = FakeClock()
+        cluster = CacheCluster(["cache-0"], 100, "ring")
+        service = URLService(cluster, RandomCodes(7, random.Random(1)),
+                             burst=1, rate_per_second=0.5, clock=clock, sweep_every=1)
+        code = service.shorten("alice", "https://example.com/a")
+        self.assertEqual(len(code), 7)
 
     def test_idle_clients_buckets_are_forgotten(self) -> None:
         # Regression for #32: a bucket for a client that never comes back must not live
