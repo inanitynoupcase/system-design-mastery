@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 574" width="900" height="574" role="img" aria-label="One shop stored two ways. As tables, customers, products, orders and order lines each hold a fact once, and showing an order joins 4 tables. As documents, each order holds copies of the customer name and product names and prices. Average rows touched: showing one order, 8.0 reads as tables and 1.0 as documents; renaming a customer, 1.0 write as tables and 23.1 as documents; finding who bought product 7, 610 reads through an index as tables and 21,000 reads scanning documents.">
+<rect width="900" height="574" rx="12" fill="#0B0D10" stroke="#262B33" stroke-width="1.5"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<text x="40" y="44" font-size="20" fill="#ECE8E1" font-weight="700" xml:space="preserve">One shop, two layouts</text>
+<text x="40" y="70" font-size="14" fill="#8B919B" xml:space="preserve">Simulated: 1,000 customers, 200 products, 20,000 orders. Rows read and written by each layout:</text>
+<text x="40" y="108" font-size="16" fill="#3DD6B5" font-weight="700" xml:space="preserve">As tables (normalized)</text>
+<rect x="40" y="124" width="180" height="56" rx="6" fill="#12151A" stroke="#262B33" stroke-width="1.5"/>
+<text x="52" y="148" font-size="15" fill="#ECE8E1" font-weight="700" xml:space="preserve">customers</text>
+<text x="52" y="168" font-size="14" fill="#8B919B" xml:space="preserve">id, name</text>
+<rect x="240" y="124" width="180" height="56" rx="6" fill="#12151A" stroke="#262B33" stroke-width="1.5"/>
+<text x="252" y="148" font-size="15" fill="#ECE8E1" font-weight="700" xml:space="preserve">orders</text>
+<text x="252" y="168" font-size="14" fill="#8B919B" xml:space="preserve">id, customer_id</text>
+<rect x="40" y="204" width="180" height="56" rx="6" fill="#12151A" stroke="#262B33" stroke-width="1.5"/>
+<text x="52" y="228" font-size="15" fill="#ECE8E1" font-weight="700" xml:space="preserve">products</text>
+<text x="52" y="248" font-size="14" fill="#8B919B" xml:space="preserve">id, name, price</text>
+<rect x="240" y="204" width="180" height="56" rx="6" fill="#12151A" stroke="#262B33" stroke-width="1.5"/>
+<text x="252" y="228" font-size="15" fill="#ECE8E1" font-weight="700" xml:space="preserve">order lines</text>
+<text x="252" y="248" font-size="14" fill="#8B919B" xml:space="preserve">order_id, product_id, qty</text>
+<line x1="220" y1="152" x2="240" y2="152" stroke="#8B919B" stroke-width="1.5"/>
+<line x1="330" y1="180" x2="330" y2="204" stroke="#8B919B" stroke-width="1.5"/>
+<line x1="220" y1="232" x2="240" y2="232" stroke="#8B919B" stroke-width="1.5"/>
+<text x="40" y="286" font-size="14" fill="#8B919B" xml:space="preserve">Each name stored once. Showing an order joins 4 tables.</text>
+<text x="480" y="108" font-size="16" fill="#FFB224" font-weight="700" xml:space="preserve">As documents (denormalized)</text>
+<rect x="480" y="124" width="380" height="136" rx="6" fill="#12151A" stroke="#FFB224" stroke-width="1.5"/>
+<text x="496" y="148" font-size="14" fill="#ECE8E1" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">order 42</text>
+<text x="496" y="170" font-size="14" fill="#8B919B" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">  customer: "Ada"</text>
+<text x="496" y="192" font-size="14" fill="#8B919B" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">  items: [("lamp", 2, 30),</text>
+<text x="496" y="214" font-size="14" fill="#8B919B" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">          ("desk", 1, 120)]</text>
+<text x="496" y="236" font-size="14" fill="#8B919B" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">  total: 180</text>
+<text x="480" y="286" font-size="14" fill="#8B919B" xml:space="preserve">Names and prices copied into every order that uses them.</text>
+<line x1="40" y1="308" x2="860" y2="308" stroke="#262B33" stroke-width="1.5"/>
+<text x="40" y="354" font-size="15" fill="#ECE8E1" font-weight="700" xml:space="preserve">show one order</text>
+<text x="40" y="374" font-size="14" fill="#8B919B" xml:space="preserve">reads</text>
+<text x="300" y="354" font-size="14" fill="#8B919B" text-anchor="end" xml:space="preserve">tables</text>
+<rect x="312" y="340" width="440.0" height="18" rx="3" fill="#3DD6B5"/>
+<text x="760.0" y="354" font-size="15" fill="#ECE8E1" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">8.0</text>
+<text x="300" y="380" font-size="14" fill="#8B919B" text-anchor="end" xml:space="preserve">documents</text>
+<rect x="312" y="366" width="55.0" height="18" rx="3" fill="#FFB224"/>
+<text x="375.0" y="380" font-size="15" fill="#ECE8E1" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">1.0</text>
+<text x="40" y="422" font-size="15" fill="#ECE8E1" font-weight="700" xml:space="preserve">rename a customer</text>
+<text x="40" y="442" font-size="14" fill="#8B919B" xml:space="preserve">writes</text>
+<text x="300" y="422" font-size="14" fill="#8B919B" text-anchor="end" xml:space="preserve">tables</text>
+<rect x="312" y="408" width="19.0" height="18" rx="3" fill="#3DD6B5"/>
+<text x="339.04761904761904" y="422" font-size="15" fill="#ECE8E1" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">1.0</text>
+<text x="300" y="448" font-size="14" fill="#8B919B" text-anchor="end" xml:space="preserve">documents</text>
+<rect x="312" y="434" width="440.0" height="18" rx="3" fill="#FFB224"/>
+<text x="760.0" y="448" font-size="15" fill="#ECE8E1" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">23.1</text>
+<text x="40" y="490" font-size="15" fill="#ECE8E1" font-weight="700" xml:space="preserve">who bought product 7?</text>
+<text x="40" y="510" font-size="14" fill="#8B919B" xml:space="preserve">reads</text>
+<text x="300" y="490" font-size="14" fill="#8B919B" text-anchor="end" xml:space="preserve">tables</text>
+<rect x="312" y="476" width="12.8" height="18" rx="3" fill="#3DD6B5"/>
+<text x="332.7809523809524" y="490" font-size="15" fill="#ECE8E1" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">610</text>
+<text x="300" y="516" font-size="14" fill="#8B919B" text-anchor="end" xml:space="preserve">documents</text>
+<rect x="312" y="502" width="440.0" height="18" rx="3" fill="#FFB224"/>
+<text x="760.0" y="516" font-size="15" fill="#ECE8E1" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">21,000</text>
+<text x="40" y="550" font-size="14" fill="#8B919B" xml:space="preserve">Each layout is cheap where the other is expensive. Pick by the questions you'll ask.</text>
+</g>
+</svg>

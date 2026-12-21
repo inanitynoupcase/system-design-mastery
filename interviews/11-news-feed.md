@@ -53,6 +53,9 @@ Pushing every post to every follower makes reads one lookup, but in the Design 0
 **Fan-out workers will run some jobs twice.** ([chapter 06](../06-message-queue/))
 A queue delivers at least once: in the chapter 06 demo, a crash before the ack meant 2 messages were delivered twice. So a worker must be safe to repeat. Here that's easy: adding a post ID that's already in a timeline does nothing. Ack only after the writes, so a crash means a retry, never a lost delivery.
 
+**Timelines hold IDs, not copies.** ([chapter 31](../31-sql-vs-nosql-modelling/))
+A timeline is a denormalized view: a copy of data, shaped for one screen. Copying whole posts into it would make a read one lookup, but every edit, delete or name change would then have to reach every copy. In the chapter 31 demo, renaming a customer was 1 write when the name was stored once and 23.1 when it was copied into each order; with 50 customers holding the same 20,000 orders it was 422.7. A post seen by millions is far worse. So copy only the IDs, which never change, and fetch bodies by ID at read time: one extra lookup per page buys edits that touch one row.
+
 **Keep timelines for active users only.** ([chapter 02](../02-lru-cache/))
 Most users don't read on a given day, so writing their timelines is wasted work. Keep timelines in an LRU cache and skip fan-out for anyone not in it: in the Design 04 demo, push skipped 734,278 deliveries to users who hadn't read lately, and the 26% of reads that missed rebuilt their timeline from the post lists. Skewed access is what makes a small cache work: in the chapter 02 demo, caching 1% of the keys answered 21% of requests, and 20% of the keys answered 69%. Because the post lists are the truth, a lost timeline costs a rebuild, not data.
 
