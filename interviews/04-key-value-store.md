@@ -49,12 +49,12 @@ Gossip heartbeats spread membership through thousands of nodes in a few rounds: 
 **Repairing replicas.** ([chapter 17](../17-merkle-trees/))
 Replicas drift after outages. Merkle trees over key ranges find exactly the ranges that differ by exchanging a few dozen hashes.
 
-**Consistency per key.**
-Explain read/write quorums: with N replicas, reading from R and writing to W with R + W > N guarantees a read overlaps the latest write. Without that overlap, a read can land on a replica that hasn't caught up ([chapter 19](../19-database-replication/)): in the chapter 19 demo, 101 of 200 users who reloaded 50 ms after saving saw their old data on a replica. For keys that need a single agreed value (a config, a lock), use a consensus group ([chapter 18](../18-raft-consensus/)).
+**Consistency per key.** ([chapter 29](../29-cap-and-quorums/))
+Explain read/write quorums: with N replicas, reading from R and writing to W with R + W > N guarantees a read overlaps every write acknowledged before it began. In the chapter 29 demo, 20,000 requests to 3 replicas gave 1,160 stale reads at R=1 W=1 and 0 at R=2 W=2, which paid with 22 refused requests and a p99 read of 58 ms instead of 7. Say that trade-off out loud: it's PACELC, the cost of consistency when nothing is broken. Without the overlap, a read can land on a replica that hasn't caught up, just as with a leader ([chapter 19](../19-database-replication/)): in the chapter 19 demo, 101 of 200 users who reloaded 50 ms after saving saw their old data on a replica. For keys that need a single agreed value (a config, a lock), use a consensus group ([chapter 18](../18-raft-consensus/)).
 
 ## 6. Follow-ups you'll get
 
-1. **"Two clients write the same key at the same time on different replicas."** Resolve with last-write-wins (simple, can lose a write) or keep both versions and let the client merge (Dynamo's shopping-cart approach).
+1. **"Two clients write the same key at the same time on different replicas."** Resolve with last-write-wins (simple, can lose a write) or keep both versions and let the client merge (Dynamo's shopping-cart approach). In the chapter 29 demo, both sides of a network split accepted a write to one cart, and when it healed, last-write-wins dropped one that its client had been told was saved.
 2. **"A node is down during a write."** Write to the next healthy node with a hint to hand the data back later, and let Merkle repair catch anything missed.
 3. **"How do you add capacity?"** Add nodes to the ring; only about 1/N of keys move, and they stream from many peers at once thanks to virtual nodes.
 4. **"Why not Raft for everything?"** Every write would need a majority round trip and a single leader per group. Great for small critical data, expensive for 10 TB of user data.

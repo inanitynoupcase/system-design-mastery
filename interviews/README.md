@@ -7,7 +7,7 @@ Eleven classic system design interview questions, each answered the way a strong
 | 1 | [Design a rate limiter](01-rate-limiter.md) | 01, 13, 04 |
 | 2 | [Design TinyURL](02-url-shortener.md) | 05, 02, 12, 01, 20, 21, 27 |
 | 3 | [Design a distributed cache](03-distributed-cache.md) | 02, 03, 15, 17, 20 |
-| 4 | [Design a key-value store](04-key-value-store.md) | 03, 08, 11, 27, 15, 17, 18, 19 |
+| 4 | [Design a key-value store](04-key-value-store.md) | 03, 08, 11, 27, 15, 17, 18, 19, 29 |
 | 5 | [Design a payment system](05-payment-system.md) | 13, 06, 14, 28, 09, 19, 24 |
 | 6 | [Design a notification service](06-notification-service.md) | 06, 13, 07, 01, 23, 24 |
 | 7 | [Design "nearby drivers"](07-nearby-drivers.md) | 16, 12, 02, 23 |
