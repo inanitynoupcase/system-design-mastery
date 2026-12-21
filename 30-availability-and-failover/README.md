@@ -35,14 +35,14 @@ The simulation keeps the formula's numbers and drops its promises one at a time,
 
 All in [availability.py](availability.py):
 
-- [`Setup`](availability.py#L37-L57) holds every number the simulation uses, with the defaults the demo starts from.
+- [`Setup`](availability.py#L37-L56) holds every number the simulation uses, with the defaults the demo starts from.
 - [`down_periods`](availability.py#L59-L70) draws a random history: up for a random time, down for a random time, repeated. The times are **exponential**, which means a failure is as likely in any hour as in any other; servers don't wear out or come due.
 - [`simulate`](availability.py#L97-L108) gives each server, and the shared failures, their own random stream. So when the demo adds a third server, the first two fail at exactly the same moments as before, and the difference you see is caused by the change alone.
 - [`serve`](availability.py#L111-L136) walks through the failures of whichever server is primary. When it fails, there are three possibilities:
   - no standby is up ([line 120](availability.py#L120)): down until the first server is repaired;
   - the switch itself breaks ([line 125](availability.py#L125)): down until a person switches by hand or the primary is repaired;
   - otherwise ([line 132](availability.py#L132)): down for the failover time, then the standby takes over.
-- [`next_failure`](availability.py#L89-L95) also handles a standby that dies during the failover, which happens in real systems too.
+- [`next_failure`](availability.py#L89-L94) also handles a standby that dies during the failover, which happens in real systems too.
 - [`formula`](availability.py#L139-L142) is the textbook number, for comparison.
 
 ## Run it
