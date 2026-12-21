@@ -62,7 +62,8 @@ Then review your [flashcards](#flashcards) for the day: about 10 minutes.
 - [ ] [26 Capacity Estimation](26-capacity-estimation/): turning "100 million a month" into servers with Little's Law, and why latency bends near 100% busy. Every mock interview opens with an estimate, so read it before your next one.
 - [ ] [27 Database Indexes](27-database-indexes/): what an index costs to read and to keep, why random IDs hurt a B-tree, and how an LSM tree avoids it. It uses chapter 02's cache and chapter 08's Bloom filter.
 - [ ] [28 Transactions and Isolation](28-transactions-and-isolation/): why a transaction alone doesn't stop a double booking, and what each isolation level misses. Then reread the [payment system mock interview](interviews/05-payment-system.md), which uses it.
-- [ ] [29 CAP and Quorums](29-cap-and-quorums/): when a read can miss a write, what a network split forces you to give up, and what consistency costs in latency the rest of the time. Then reread the [key-value store mock interview](interviews/04-key-value-store.md). New chapters are added to this list as they're published.
+- [ ] [29 CAP and Quorums](29-cap-and-quorums/): when a read can miss a write, what a network split forces you to give up, and what consistency costs in latency the rest of the time. Then reread the [key-value store mock interview](interviews/04-key-value-store.md).
+- [ ] [30 Availability and Failover](30-availability-and-failover/): why a spare server saves far less than the formula says, and how to find where your downtime really comes from. Then reread the [coordination service mock interview](interviews/09-coordination-service.md). New chapters are added to this list as they're published.
 - [ ] The [news feed mock interview](interviews/11-news-feed.md), now that chapter 26 is done, then [Design 04: news feed](designs/04-news-feed/): "design Twitter's timeline" run three ways, push, pull and the hybrid, on the same traffic. Change one constant and watch the cost move between writes and reads.
 - [ ] The full quiz, a few times: `python quiz.py` asks 10 random questions across all chapters.
 - [ ] The second challenge in every chapter where you only did one.
@@ -72,13 +73,13 @@ Short on time? The README's [How to study](README.md#how-to-study) section has a
 
 ## Flashcards
 
-[`flashcards/system-design-mastery.tsv`](flashcards/system-design-mastery.tsv) holds all 232 interview questions from the chapters as an [Anki](https://apps.ankiweb.net/) deck. Anki is a free flashcard app that shows you each card again just before you'd forget it, which is a technique called **spaced repetition**. Each card has the question on the front and the answer hint on the back, plus the follow-up you'll likely get next.
+[`flashcards/system-design-mastery.tsv`](flashcards/system-design-mastery.tsv) holds all 240 interview questions from the chapters as an [Anki](https://apps.ankiweb.net/) deck. Anki is a free flashcard app that shows you each card again just before you'd forget it, which is a technique called **spaced repetition**. Each card has the question on the front and the answer hint on the back, plus the follow-up you'll likely get next.
 
 To import it:
 
 1. Download the file: open it on GitHub, then click the download button (Download raw file).
 2. In Anki (version 2.1.54 or later), choose **File**, then **Import**, and pick the file. The file tells Anki its layout, so the deck ("System Design Mastery"), the columns and the tags are filled in for you. Click **Import**.
 
-Every card is tagged with its chapter (`ch01` to `ch29`). To study only this week's chapters, use Anki's **Custom Study** with those tags, or make a filtered deck from a search such as `tag:ch03 or tag:ch12`.
+Every card is tagged with its chapter (`ch01` to `ch30`). To study only this week's chapters, use Anki's **Custom Study** with those tags, or make a filtered deck from a search such as `tag:ch03 or tag:ch12`.
 
 The deck is generated from the chapter READMEs by `python scripts/make_flashcards.py`, and a test fails if they ever drift apart, so the cards always match the chapters.

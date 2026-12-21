@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560" role="img" aria-label="Two servers each up 99.6 percent. Minutes down a year: the formula promises 8.3; with instant failover 9.6; adding a 60 second failover 18.4; adding 3 shared failures a year 196.4; adding 5 percent of failovers failing 218.2. Of those 218.2 minutes, every copy down 9.6, failover gaps 8.3, failed failovers 22.2, shared failures 178.2. Minutes saved by one change: a third server 9.5, switching in 10 seconds 6.9, tested failovers 17.4, half as many shared failures 84.9.">
+<rect width="900" height="560" rx="12" fill="#0B0D10" stroke="#262B33" stroke-width="1.5"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<text x="40" y="44" font-size="20" fill="#ECE8E1" font-weight="700">What a spare server really saves</text>
+<text x="40" y="70" font-size="14" fill="#8B919B">Two servers, each up 99.6%. Minutes down a year, as each promise of the formula is dropped:</text>
+<text x="40" y="115" font-size="15" fill="#ECE8E1">formula: 1 - (1 - one)^2</text>
+<rect x="330" y="100" width="16.4" height="20" rx="3" fill="#8B919B"/>
+<text x="354.3565536205316" y="115" font-size="15" fill="#ECE8E1" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">8.3 min</text>
+<text x="40" y="147" font-size="15" fill="#ECE8E1">2 servers, instant failover</text>
+<rect x="330" y="132" width="18.9" height="20" rx="3" fill="#FF5A4E"/>
+<text x="356.9184234647113" y="147" font-size="15" fill="#ECE8E1" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">9.6 min</text>
+<text x="40" y="179" font-size="15" fill="#ECE8E1">+ 60 s to notice and switch</text>
+<rect x="330" y="164" width="36.3" height="20" rx="3" fill="#FF5A4E"/>
+<text x="374.2603116406966" y="179" font-size="15" fill="#ECE8E1" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">18.4 min</text>
+<text x="40" y="211" font-size="15" fill="#ECE8E1">+ 3 shared failures a year</text>
+<rect x="330" y="196" width="387.0" height="20" rx="3" fill="#FF5A4E"/>
+<text x="725.0394133822182" y="211" font-size="15" fill="#ECE8E1" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">196.4 min</text>
+<text x="40" y="243" font-size="15" fill="#ECE8E1">+ 5% of failovers fail</text>
+<rect x="330" y="228" width="430.0" height="20" rx="3" fill="#FF5A4E"/>
+<text x="768.0" y="243" font-size="15" fill="#ECE8E1" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">218.2 min</text>
+<line x1="40" y1="268" x2="860" y2="268" stroke="#262B33" stroke-width="1.5"/>
+<text x="40" y="298" font-size="16" fill="#ECE8E1" font-weight="700">The last row, by cause</text>
+<rect x="40.0" y="312" width="36.1" height="28" fill="#8B919B"/>
+<rect x="76.1" y="312" width="31.2" height="28" fill="#FFB224"/>
+<rect x="107.3" y="312" width="83.4" height="28" fill="#ECE8E1"/>
+<rect x="190.7" y="312" width="669.7" height="28" fill="#FF5A4E"/>
+<rect x="40" y="356" width="12" height="12" rx="2" fill="#8B919B"/>
+<text x="58" y="367" font-size="14" fill="#8B919B">every copy down 9.6</text>
+<rect x="245" y="356" width="12" height="12" rx="2" fill="#FFB224"/>
+<text x="263" y="367" font-size="14" fill="#8B919B">failover gaps 8.3</text>
+<rect x="450" y="356" width="12" height="12" rx="2" fill="#ECE8E1"/>
+<text x="468" y="367" font-size="14" fill="#8B919B">failed failovers 22.2</text>
+<rect x="655" y="356" width="12" height="12" rx="2" fill="#FF5A4E"/>
+<text x="673" y="367" font-size="14" fill="#8B919B">shared failures 178.2</text>
+<line x1="40" y1="392" x2="860" y2="392" stroke="#262B33" stroke-width="1.5"/>
+<text x="40" y="422" font-size="16" fill="#ECE8E1" font-weight="700">Starting from 218.2, minutes saved by one change</text>
+<text x="40" y="455" font-size="15" fill="#ECE8E1">add a third server</text>
+<rect x="330" y="440" width="52.6" height="18" rx="3" fill="#8B919B"/>
+<text x="390.5912838633687" y="455" font-size="15" fill="#ECE8E1" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">9.5</text>
+<text x="40" y="483" font-size="15" fill="#ECE8E1">notice and switch in 10 s</text>
+<rect x="330" y="468" width="38.2" height="18" rx="3" fill="#8B919B"/>
+<text x="376.19787985865725" y="483" font-size="15" fill="#ECE8E1" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">6.9</text>
+<text x="40" y="511" font-size="15" fill="#ECE8E1">test failovers, so 1% fail</text>
+<rect x="330" y="496" width="96.3" height="18" rx="3" fill="#8B919B"/>
+<text x="434.3250883392226" y="511" font-size="15" fill="#ECE8E1" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">17.4</text>
+<text x="40" y="539" font-size="15" fill="#ECE8E1">half as many shared failures</text>
+<rect x="330" y="524" width="470.0" height="18" rx="3" fill="#3DD6B5"/>
+<text x="808.0" y="539" font-size="15" fill="#ECE8E1" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">84.9</text>
+</g></svg>

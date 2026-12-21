@@ -12,7 +12,7 @@ Eleven classic system design interview questions, each answered the way a strong
 | 6 | [Design a notification service](06-notification-service.md) | 06, 13, 07, 01, 23, 24 |
 | 7 | [Design "nearby drivers"](07-nearby-drivers.md) | 16, 12, 02, 23 |
 | 8 | [Design a job scheduler](08-job-scheduler.md) | 09, 10, 06, 13 |
-| 9 | [Design a coordination service](09-coordination-service.md) | 10, 18, 09, 11, 19 |
+| 9 | [Design a coordination service](09-coordination-service.md) | 10, 18, 09, 30, 11, 19 |
 | 10 | [Design a chat app](10-chat-app.md) | 06, 04, 12, 13, 19, 21, 22 |
 | 11 | [Design a news feed](11-news-feed.md) | 06, 02, 12, 03, 20, 21, 26 |
 

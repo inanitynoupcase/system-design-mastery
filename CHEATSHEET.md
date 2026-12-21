@@ -60,6 +60,7 @@ Every chapter on one page: the idea, the trade-off, a number worth remembering (
 | Chapter | The idea in one line | The trade-off | Remember | Answers |
 |---|---|---|---|---|
 | [26 Capacity Estimation](26-capacity-estimation/) | Per second = per day / 100,000; plan for peak; in flight = rate x time (Little's Law); divide by 0.7 for headroom | A lower utilization target buys room for bursts with more servers | Rounding cost at most 22%; Little's Law 154.2 predicted, 154.3 measured; one worker at 95% busy: 16x its work time | "How many servers do you need?" |
+| [30 Availability & Failover](30-availability-and-failover/) | Availability = MTBF / (MTBF + MTTR); a spare helps only against failures that hit one server, and each failover costs a gap | More servers fix independent failures; shared failures (deploys, config, power) need separate zones, canaries and practised failovers | Formula with a spare: 8.3 min a year. Measured with failover time, shared failures and broken failovers: 218.2, 178.2 of it shared | "How do you make this service highly available?" |
 
 ## Rules of thumb that come up in every interview
 

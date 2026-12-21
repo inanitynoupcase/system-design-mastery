@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 735 618" width="735" height="618" role="img" aria-label="Terminal running python demo.py">
+<style>text{font-family:ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace;font-size:13px;white-space:pre}.l{opacity:0}@media (prefers-reduced-motion:reduce){*{animation:none!important}.l{opacity:1}.t{display:none}}@keyframes type{0%{transform:translateX(0)}12.40%,100%{transform:translateX(126px)}}.t{animation:type 9.68s steps(16) infinite}@keyframes a0{0%,12.40%{opacity:0}12.91%,96.90%{opacity:1}100%{opacity:0}}.a0{animation:a0 9.68s linear infinite}@keyframes a1{0%,13.64%{opacity:0}14.15%,96.90%{opacity:1}100%{opacity:0}}.a1{animation:a1 9.68s linear infinite}@keyframes a2{0%,14.88%{opacity:0}15.39%,96.90%{opacity:1}100%{opacity:0}}.a2{animation:a2 9.68s linear infinite}@keyframes a3{0%,16.12%{opacity:0}16.63%,96.90%{opacity:1}100%{opacity:0}}.a3{animation:a3 9.68s linear infinite}@keyframes a4{0%,17.36%{opacity:0}17.87%,96.90%{opacity:1}100%{opacity:0}}.a4{animation:a4 9.68s linear infinite}@keyframes a5{0%,18.60%{opacity:0}19.11%,96.90%{opacity:1}100%{opacity:0}}.a5{animation:a5 9.68s linear infinite}@keyframes a6{0%,19.83%{opacity:0}20.35%,96.90%{opacity:1}100%{opacity:0}}.a6{animation:a6 9.68s linear infinite}@keyframes a7{0%,21.07%{opacity:0}21.59%,96.90%{opacity:1}100%{opacity:0}}.a7{animation:a7 9.68s linear infinite}@keyframes a8{0%,22.31%{opacity:0}22.83%,96.90%{opacity:1}100%{opacity:0}}.a8{animation:a8 9.68s linear infinite}@keyframes a9{0%,23.55%{opacity:0}24.07%,96.90%{opacity:1}100%{opacity:0}}.a9{animation:a9 9.68s linear infinite}@keyframes a10{0%,24.79%{opacity:0}25.31%,96.90%{opacity:1}100%{opacity:0}}.a10{animation:a10 9.68s linear infinite}@keyframes a11{0%,26.03%{opacity:0}26.55%,96.90%{opacity:1}100%{opacity:0}}.a11{animation:a11 9.68s linear infinite}@keyframes a12{0%,27.27%{opacity:0}27.79%,96.90%{opacity:1}100%{opacity:0}}.a12{animation:a12 9.68s linear infinite}@keyframes a13{0%,28.51%{opacity:0}29.03%,96.90%{opacity:1}100%{opacity:0}}.a13{animation:a13 9.68s linear infinite}@keyframes a14{0%,29.75%{opacity:0}30.27%,96.90%{opacity:1}100%{opacity:0}}.a14{animation:a14 9.68s linear infinite}@keyframes a15{0%,30.99%{opacity:0}31.51%,96.90%{opacity:1}100%{opacity:0}}.a15{animation:a15 9.68s linear infinite}@keyframes a16{0%,32.23%{opacity:0}32.75%,96.90%{opacity:1}100%{opacity:0}}.a16{animation:a16 9.68s linear infinite}@keyframes a17{0%,33.47%{opacity:0}33.99%,96.90%{opacity:1}100%{opacity:0}}.a17{animation:a17 9.68s linear infinite}@keyframes a18{0%,34.71%{opacity:0}35.23%,96.90%{opacity:1}100%{opacity:0}}.a18{animation:a18 9.68s linear infinite}@keyframes a19{0%,35.95%{opacity:0}36.47%,96.90%{opacity:1}100%{opacity:0}}.a19{animation:a19 9.68s linear infinite}@keyframes a20{0%,37.19%{opacity:0}37.71%,96.90%{opacity:1}100%{opacity:0}}.a20{animation:a20 9.68s linear infinite}@keyframes a21{0%,38.43%{opacity:0}38.95%,96.90%{opacity:1}100%{opacity:0}}.a21{animation:a21 9.68s linear infinite}@keyframes a22{0%,39.67%{opacity:0}40.19%,96.90%{opacity:1}100%{opacity:0}}.a22{animation:a22 9.68s linear infinite}@keyframes a23{0%,40.91%{opacity:0}41.43%,96.90%{opacity:1}100%{opacity:0}}.a23{animation:a23 9.68s linear infinite}@keyframes a24{0%,42.15%{opacity:0}42.67%,96.90%{opacity:1}100%{opacity:0}}.a24{animation:a24 9.68s linear infinite}@keyframes a25{0%,43.39%{opacity:0}43.90%,96.90%{opacity:1}100%{opacity:0}}.a25{animation:a25 9.68s linear infinite}@keyframes a26{0%,44.63%{opacity:0}45.14%,96.90%{opacity:1}100%{opacity:0}}.a26{animation:a26 9.68s linear infinite}@keyframes a27{0%,45.87%{opacity:0}46.38%,96.90%{opacity:1}100%{opacity:0}}.a27{animation:a27 9.68s linear infinite}@keyframes a28{0%,47.11%{opacity:0}47.62%,96.90%{opacity:1}100%{opacity:0}}.a28{animation:a28 9.68s linear infinite}</style>
+<rect width="735" height="618" rx="10" fill="#0B0D10" stroke="#2A313B" stroke-width="1.5"/>
+<path d="M0,10 a10,10 0 0 1 10,-10 h715 a10,10 0 0 1 10,10 v18 h-735 z" fill="#151A21"/>
+<circle cx="18" cy="14" r="5" fill="#FF5A4E"/><circle cx="36" cy="14" r="5" fill="#FFB224"/><circle cx="54" cy="14" r="5" fill="#3DD6B5"/>
+<text x="367.5" y="18" fill="#8B919B" text-anchor="middle" font-size="12">python demo.py</text>
+<text x="24" y="58" fill="#FFB224">$ python demo.py</text>
+<rect class="t" x="23" y="44" width="126px" height="20" fill="#0B0D10"/>
+<text class="l a0" x="24" y="76" fill="#ECE8E1">SIMULATION: 1,000 years of seeded failures and repairs, in one process</text>
+<text class="l a1" x="24" y="94" fill="#ECE8E1"></text>
+<text class="l a2" x="24" y="112" fill="#ECE8E1">[1/3] One server: fails about every 1,000 hours, 4 hours to repair</text>
+<text class="l a3" x="24" y="130" fill="#ECE8E1">                                          down a year  available</text>
+<text class="l a4" x="24" y="148" fill="#ECE8E1">      formula: 1,000 / (1,000 + 4)        2,094.0 min   99.6016%</text>
+<text class="l a5" x="24" y="166" fill="#ECE8E1">      simulated, 1,000 years              2,060.8 min   99.6079%</text>
+<text class="l a6" x="24" y="184" fill="#ECE8E1"></text>
+<text class="l a7" x="24" y="202" fill="#ECE8E1">[2/3] Add a standby, then what the formula leaves out, one change at a time</text>
+<text class="l a8" x="24" y="220" fill="#ECE8E1">      formula: 1 - (1 - one)^2                8.3 min   99.9984%</text>
+<text class="l a9" x="24" y="238" fill="#ECE8E1">      2 servers, instant failover             9.6 min   99.9982%</text>
+<text class="l a10" x="24" y="256" fill="#ECE8E1">      + 60 s to notice and switch            18.4 min   99.9965%</text>
+<text class="l a11" x="24" y="274" fill="#ECE8E1">      + 3 shared failures a year            196.4 min   99.9626%</text>
+<text class="l a12" x="24" y="292" fill="#ECE8E1">      + 5% of failovers fail                218.2 min   99.9585%</text>
+<text class="l a13" x="24" y="310" fill="#ECE8E1">      where the last row&#x27;s minutes came from:</text>
+<text class="l a14" x="24" y="328" fill="#ECE8E1">        every copy down                       9.6 min</text>
+<text class="l a15" x="24" y="346" fill="#ECE8E1">        failover gaps                         8.3 min</text>
+<text class="l a16" x="24" y="364" fill="#ECE8E1">        failed failovers                     22.2 min</text>
+<text class="l a17" x="24" y="382" fill="#ECE8E1">        shared failures                     178.2 min</text>
+<text class="l a18" x="24" y="400" fill="#ECE8E1"></text>
+<text class="l a19" x="24" y="418" fill="#ECE8E1">[3/3] From the last row, which single change saves the most?</text>
+<text class="l a20" x="24" y="436" fill="#ECE8E1">      add a third server                saves    9.5 min a year</text>
+<text class="l a21" x="24" y="454" fill="#ECE8E1">      notice and switch in 10 s         saves    6.9 min a year</text>
+<text class="l a22" x="24" y="472" fill="#ECE8E1">      test failovers, so 1% fail        saves   17.4 min a year</text>
+<text class="l a23" x="24" y="490" fill="#ECE8E1">      half as many shared failures      saves   84.9 min a year</text>
+<text class="l a24" x="24" y="508" fill="#ECE8E1"></text>
+<text class="l a25" x="24" y="526" fill="#FFB224">RESULT: the formula promised 8.3 minutes down a year with a spare. With failover time,</text>
+<text class="l a26" x="24" y="544" fill="#FFB224">        shared failures and broken failovers it was 218.2, 26x as much. Shared failures</text>
+<text class="l a27" x="24" y="562" fill="#FFB224">        alone cost 178.2. A third server saved 9.5; the best change was</text>
+<text class="l a28" x="24" y="580" fill="#FFB224">        &quot;half as many shared failures&quot;, saving 84.9.</text>
+</svg>

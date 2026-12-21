@@ -39,6 +39,9 @@ Randomized election timeouts prevent split votes: with identical timeouts, 100 o
 **Leases and locks.** ([chapter 09](../09-distributed-lock/))
 Leases are commands in the log, so every node agrees on who holds what. Return a fencing token with each lease (the log index works well), so services protected by the lock can reject a paused old holder.
 
+**"Survives two failures" assumes the failures are independent.** ([chapter 30](../30-availability-and-failover/))
+Five nodes survive any two failing on their own. They don't survive one bad config pushed to all five, or all five in one rack. In the chapter 30 simulation, two servers that the textbook formula put at 8.3 minutes down a year lost 218.2, and 178.2 of those came from failures that hit both servers at once. A third server saved 9.5 minutes; halving the shared failures saved 84.9. So place the nodes in separate failure zones, and roll out changes, including to the service's own config, one node at a time.
+
 **Log growth.** ([chapter 11](../11-write-ahead-log/))
 The log grows forever. Snapshot the state machine periodically and truncate the log, exactly like a write-ahead log checkpoint.
 
