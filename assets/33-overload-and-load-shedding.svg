@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" role="img" aria-label="A simulated server with 8 workers and a capacity of 80 requests a second, whose clients give up after 1 second and retry. Answers delivered in time per second: at 50% load 41.0 with no limit and with a queue limit of 40; at 90% 72.0 for both; at 120% 7.5 with no limit against 80.3 with the limit; at 200% 2.4 against 77.8. After a 20 second spike to 200% and a return to 80% load, the server with no limit and retries delivered 0.0 a second for the next 120 seconds; without retries it recovered after about 100 seconds; with the queue limit it delivered 63.6 in the first 20 seconds.">
+<rect width="900" height="500" rx="12" fill="#0B0D10" stroke="#262B33" stroke-width="1.5"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<text x="40" y="44" font-size="20" fill="#ECE8E1" font-weight="700" xml:space="preserve">More work, less done</text>
+<text x="40" y="70" font-size="14" fill="#8B919B" xml:space="preserve">Simulated server: 8 workers, capacity 80 requests a second. Clients give up after 1 s, then retry.</text>
+<text x="40" y="108" font-size="16" fill="#ECE8E1" font-weight="700" xml:space="preserve">Answers delivered in time, per second, as load rises</text>
+<rect x="70.0" y="217.1" width="42.0" height="72.9" rx="3" fill="#FF5A4E"/>
+<text x="91" y="211.11111111111111" font-size="14" fill="#ECE8E1" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle" xml:space="preserve">41.0</text>
+<rect x="114.0" y="217.1" width="42.0" height="72.9" rx="3" fill="#3DD6B5"/>
+<text x="135" y="211.11111111111111" font-size="14" fill="#ECE8E1" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle" xml:space="preserve">41.0</text>
+<text x="113" y="310" font-size="14" fill="#8B919B" text-anchor="middle" xml:space="preserve">50%</text>
+<rect x="170.0" y="162.0" width="42.0" height="128.0" rx="3" fill="#FF5A4E"/>
+<text x="191" y="156.0" font-size="14" fill="#ECE8E1" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle" xml:space="preserve">72.0</text>
+<rect x="214.0" y="162.0" width="42.0" height="128.0" rx="3" fill="#3DD6B5"/>
+<text x="235" y="156.0" font-size="14" fill="#ECE8E1" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle" xml:space="preserve">72.0</text>
+<text x="213" y="310" font-size="14" fill="#8B919B" text-anchor="middle" xml:space="preserve">90%</text>
+<rect x="270.0" y="276.7" width="42.0" height="13.3" rx="3" fill="#FF5A4E"/>
+<text x="291" y="270.6666666666667" font-size="14" fill="#ECE8E1" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle" xml:space="preserve">7.5</text>
+<rect x="314.0" y="147.2" width="42.0" height="142.8" rx="3" fill="#3DD6B5"/>
+<text x="335" y="141.24444444444447" font-size="14" fill="#ECE8E1" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle" xml:space="preserve">80.3</text>
+<text x="313" y="310" font-size="14" fill="#8B919B" text-anchor="middle" xml:space="preserve">120%</text>
+<rect x="370.0" y="285.7" width="42.0" height="4.3" rx="3" fill="#FF5A4E"/>
+<text x="391" y="279.73333333333335" font-size="14" fill="#ECE8E1" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle" xml:space="preserve">2.4</text>
+<rect x="414.0" y="151.7" width="42.0" height="138.3" rx="3" fill="#3DD6B5"/>
+<text x="435" y="145.6888888888889" font-size="14" fill="#ECE8E1" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle" xml:space="preserve">77.8</text>
+<text x="413" y="310" font-size="14" fill="#8B919B" text-anchor="middle" xml:space="preserve">200%</text>
+<line x1="60" y1="290" x2="456" y2="290" stroke="#8B919B" stroke-width="1.5"/>
+<line x1="60" y1="147.8" x2="456" y2="147.8" stroke="#8B919B" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="62" y="141.77777777777777" font-size="14" fill="#8B919B" xml:space="preserve">capacity</text>
+<rect x="70.0" y="326.0" width="14.0" height="14.0" rx="3" fill="#FF5A4E"/>
+<text x="92" y="338" font-size="14" fill="#ECE8E1" xml:space="preserve">no limit</text>
+<rect x="190.0" y="326.0" width="14.0" height="14.0" rx="3" fill="#3DD6B5"/>
+<text x="212" y="338" font-size="14" fill="#ECE8E1" xml:space="preserve">queue limit 40</text>
+<text x="520" y="108" font-size="16" fill="#ECE8E1" font-weight="700" xml:space="preserve">80% load, a 20 s spike to 200%, then 80%</text>
+<text x="520" y="146" font-size="14" fill="#ECE8E1" xml:space="preserve">no limit, retries</text>
+<rect x="520.0" y="161.3" width="38.0" height="28.7" rx="2" fill="#FF5A4E"/>
+<rect x="564.0" y="185.1" width="38.0" height="5.0" rx="2" fill="#FF5A4E"/>
+<rect x="608.0" y="188.5" width="38.0" height="1.5" rx="2" fill="#FF5A4E"/>
+<rect x="652.0" y="188.5" width="38.0" height="1.5" rx="2" fill="#FF5A4E"/>
+<rect x="696.0" y="188.5" width="38.0" height="1.5" rx="2" fill="#FF5A4E"/>
+<rect x="740.0" y="188.5" width="38.0" height="1.5" rx="2" fill="#FF5A4E"/>
+<rect x="784.0" y="188.5" width="38.0" height="1.5" rx="2" fill="#FF5A4E"/>
+<rect x="828.0" y="188.5" width="38.0" height="1.5" rx="2" fill="#FF5A4E"/>
+<text x="520" y="218" font-size="14" fill="#ECE8E1" xml:space="preserve">no limit, no retries</text>
+<rect x="520.0" y="233.3" width="38.0" height="28.7" rx="2" fill="#FFB224"/>
+<rect x="564.0" y="259.4" width="38.0" height="2.6" rx="2" fill="#FFB224"/>
+<rect x="608.0" y="260.5" width="38.0" height="1.5" rx="2" fill="#FFB224"/>
+<rect x="652.0" y="260.5" width="38.0" height="1.5" rx="2" fill="#FFB224"/>
+<rect x="696.0" y="260.5" width="38.0" height="1.5" rx="2" fill="#FFB224"/>
+<rect x="740.0" y="260.5" width="38.0" height="1.5" rx="2" fill="#FFB224"/>
+<rect x="784.0" y="248.7" width="38.0" height="13.3" rx="2" fill="#FFB224"/>
+<rect x="828.0" y="233.7" width="38.0" height="28.4" rx="2" fill="#FFB224"/>
+<text x="520" y="290" font-size="14" fill="#ECE8E1" xml:space="preserve">queue limit 40</text>
+<rect x="520.0" y="305.3" width="38.0" height="28.7" rx="2" fill="#3DD6B5"/>
+<rect x="564.0" y="298.0" width="38.0" height="36.0" rx="2" fill="#3DD6B5"/>
+<rect x="608.0" y="305.4" width="38.0" height="28.6" rx="2" fill="#3DD6B5"/>
+<rect x="652.0" y="304.5" width="38.0" height="29.5" rx="2" fill="#3DD6B5"/>
+<rect x="696.0" y="304.6" width="38.0" height="29.4" rx="2" fill="#3DD6B5"/>
+<rect x="740.0" y="306.2" width="38.0" height="27.8" rx="2" fill="#3DD6B5"/>
+<rect x="784.0" y="306.1" width="38.0" height="27.9" rx="2" fill="#3DD6B5"/>
+<rect x="828.0" y="304.7" width="38.0" height="29.3" rx="2" fill="#3DD6B5"/>
+<text x="539" y="354" font-size="14" fill="#8B919B" text-anchor="middle" xml:space="preserve">before</text>
+<text x="583" y="354" font-size="14" fill="#8B919B" text-anchor="middle" xml:space="preserve">spike</text>
+<text x="627" y="354" font-size="14" fill="#8B919B" text-anchor="middle" xml:space="preserve">+20</text>
+<text x="671" y="354" font-size="14" fill="#8B919B" text-anchor="middle" xml:space="preserve">+40</text>
+<text x="715" y="354" font-size="14" fill="#8B919B" text-anchor="middle" xml:space="preserve">+60</text>
+<text x="759" y="354" font-size="14" fill="#8B919B" text-anchor="middle" xml:space="preserve">+80</text>
+<text x="803" y="354" font-size="14" fill="#8B919B" text-anchor="middle" xml:space="preserve">+100</text>
+<text x="847" y="354" font-size="14" fill="#8B919B" text-anchor="middle" xml:space="preserve">+120</text>
+<text x="520" y="376" font-size="14" fill="#8B919B" xml:space="preserve">seconds after the spike; height is goodput</text>
+<line x1="40" y1="396" x2="860" y2="396" stroke="#262B33" stroke-width="1.5"/>
+<text x="40" y="426" font-size="15" fill="#ECE8E1" xml:space="preserve">Past capacity, the queue grows until every request waits longer than its client will.</text>
+<text x="40" y="450" font-size="15" fill="#ECE8E1" xml:space="preserve">The server keeps working on requests nobody is waiting for, and the retries keep it there.</text>
+<text x="40" y="474" font-size="15" fill="#3DD6B5" xml:space="preserve">A short queue that refuses the rest at once keeps the accepted work fast enough to count.</text>
+</g>
+</svg>

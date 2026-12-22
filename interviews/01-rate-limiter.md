@@ -53,6 +53,9 @@ Decide explicitly: **fail open** (allow everything: protects availability, risks
 **Clients that retry on 429.**
 Tell them how long to wait (`Retry-After`) and expect exponential backoff with jitter ([chapter 13](../13-idempotency-and-retries/)). Without jitter, rejected clients come back in synchronized waves: in the chapter 13 demo, 1,000 clients landed in the same 10 ms.
 
+**Per-client limits don't protect the server from everyone at once.** ([chapter 33](../33-overload-and-load-shedding/))
+Every client can stay under its limit while all of them together exceed what the servers can do. So the servers also need their own protection: a short queue that refuses the rest with a fast 503. In the chapter 33 simulation, a server at 120% of its capacity with no queue limit delivered 7.5 answers a second in time out of a possible 80, because everything it finished was too late; with a limit of 40 it delivered 80.3. After a 20 s spike, the unlimited server stayed at 0.0 for 120 s, kept down by retries, while the limited one recovered within 20 s.
+
 ## 6. Follow-ups you'll get
 
 1. **"Limit expensive endpoints differently?"** Give each request a cost: search costs 5 tokens, a status check costs 1.

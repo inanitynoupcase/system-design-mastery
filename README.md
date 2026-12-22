@@ -4,13 +4,13 @@
 
 **Most system design resources tell you how things work. This one lets you run them.**
 
-32 core system design concepts, each as roughly 150 lines of readable Python that you run with one command, and that **shows you the idea working**: the double charge an idempotency key prevents, the 80% of keys that move when you add a server to `hash % N`, the committed write a Raft cluster refuses to lose. Each chapter then tells you what real systems do differently, and what interviewers will ask you about it.
+33 core system design concepts, each as roughly 150 lines of readable Python that you run with one command, and that **shows you the idea working**: the double charge an idempotency key prevents, the 80% of keys that move when you add a server to `hash % N`, the committed write a Raft cluster refuses to lose. Each chapter then tells you what real systems do differently, and what interviewers will ask you about it.
 
 - **Runnable, not just readable.** `python demo.py` prints the concept happening. No frameworks, no `pip install`: Python 3.11+ standard library only.
 - **Every number is real.** CI checks each README's output against a fresh run on Linux and Windows on every push, and on macOS daily. Nothing is typed by hand.
-- **Built for interviews.** 256 interview questions (8 per chapter), each with an answer hint and the follow-up you'll likely get next, plus 11 full mock interviews, a 128-question terminal quiz, a [4-week study plan](STUDY_PLAN.md) and the questions as [Anki flashcards](STUDY_PLAN.md#flashcards).
+- **Built for interviews.** 264 interview questions (8 per chapter), each with an answer hint and the follow-up you'll likely get next, plus 11 full mock interviews, a 132-question terminal quiz, a [4-week study plan](STUDY_PLAN.md) and the questions as [Anki flashcards](STUDY_PLAN.md#flashcards).
 - **Sourced.** Every claim about Redis, Stripe, Cassandra, AWS, Raft and the rest links to a primary source: official docs, the original paper, or the engineering blog.
-- **Tested.** 663 unit tests, including property tests ("a hash ring only moves keys to the new node") and chaos tests ("no two Raft nodes ever apply different commands").
+- **Tested.** 675 unit tests, including property tests ("a hash ring only moves keys to the new node") and chaos tests ("no two Raft nodes ever apply different commands").
 
 > Preparing for an interview, now or one day? Star the repo so it's one click away the week before yours. It also helps the next person preparing find it.
 
@@ -45,6 +45,7 @@ Then run `cd 03-consistent-hashing && python demo.py` in its terminal.
 | 04 | [Load Balancer](04-load-balancer/) | Least connections cuts average request time from 4.67 to 2.80 ticks around one slow server; health checks let 2 requests hit a dead one first |
 | 07 | [Circuit Breaker](07-circuit-breaker/) | Turns 73 two-second timeouts into instant failures, saving 146 s of waiting, yet trips 2.4 s *after* the outage, for a reason you need to know |
 | 13 | [Idempotency Keys & Retries](13-idempotency-and-retries/) | Lost replies charge 181 customers twice without idempotency keys and none with them; jitter cuts a 1,000-request retry spike to 165 |
+| 33 | [Overload & Load Shedding](33-overload-and-load-shedding/) | At 120% of capacity, a server with no queue limit delivers 7.5 answers a second in time out of 80; a limit of 40 delivers 80.3. After a 20 s spike, retries keep the unlimited server at 0.0 for 120 s |
 | 24 | [Distributed Tracing](24-distributed-tracing/) | Halving a service off the critical path saves 0 ms, on it 29 ms; one service dropping `traceparent` splits a trace in two; head sampling keeps 4 of 34 failures, tail sampling all 34 |
 
 ### Part 2 · Storing and finding data at scale
@@ -107,7 +108,7 @@ Each prompt has a **full 45-minute mock interview** in [`interviews/`](interview
 
 | When the interviewer says... | Read | What you'll be able to discuss |
 |---|---|---|
-| ["Design a rate limiter"](interviews/01-rate-limiter.md) | 01, 13, 04 | Token bucket vs. sliding window, Redis + Lua atomicity, global limits across regions, 429 + `Retry-After` |
+| ["Design a rate limiter"](interviews/01-rate-limiter.md) | 01, 13, 04, 33 | Token bucket vs. sliding window, Redis + Lua atomicity, global limits across regions, 429 + `Retry-After`, load shedding when everyone is under their limit |
 | ["Design TinyURL"](interviews/02-url-shortener.md) | 05, 02, 12, 01, 20, 21, 27 | Base62, collision maths, enumeration attacks, 301 vs. 302, caching the read path, sharding the store, what random codes cost an index, CDN cache keys, stampedes on viral links |
 | ["Design a distributed cache"](interviews/03-distributed-cache.md) | 02, 03, 15, 17, 20 | Eviction, consistent hashing with virtual nodes, hot keys, membership by gossip, repairing replicas, stampede defences, write-through vs. write-back |
 | ["Design a key-value store"](interviews/04-key-value-store.md) (Dynamo, Cassandra) | 03, 08, 11, 27, 15, 17, 18, 19, 29 | Partitioning, LSM trees against B-trees, Bloom filters on the read path, durability, failure detection, anti-entropy, consensus, stale replica reads, quorums and CAP |
@@ -126,11 +127,11 @@ python quiz.py        # 10 random questions across all chapters
 python quiz.py 03     # every question for one chapter
 ```
 
-A 128-question multiple-choice quiz (4 per chapter, separate from the 256 interview questions), each with an explanation and the chapter to reread if you miss it. Every chapter also has two hands-on challenges: build the feature, then run `python challenges.py` to check it.
+A 132-question multiple-choice quiz (4 per chapter, separate from the 264 interview questions), each with an explanation and the chapter to reread if you miss it. Every chapter also has two hands-on challenges: build the feature, then run `python challenges.py` to check it.
 
 ## Night-before cheat sheet
 
-[CHEATSHEET.md](CHEATSHEET.md) puts all 32 chapters on one page: the idea, the trade-off, the number to remember from each demo, and the interview question it answers.
+[CHEATSHEET.md](CHEATSHEET.md) puts all 33 chapters on one page: the idea, the trade-off, the number to remember from each demo, and the interview question it answers.
 
 [NUMBERS.md](NUMBERS.md) is the page of figures for estimates: latencies, powers of two, requests per day to per second, and the downtime each nine allows. A test recalculates every computed figure on it.
 
@@ -149,7 +150,7 @@ A 128-question multiple-choice quiz (4 per chapter, separate from the 256 interv
 
 ## How to study
 
-**Have a month? Follow the [4-week study plan](STUDY_PLAN.md):** one chapter a day, a mock interview every week, checkboxes to tick in your fork, and all 256 interview questions as an [Anki flashcard deck](STUDY_PLAN.md#flashcards).
+**Have a month? Follow the [4-week study plan](STUDY_PLAN.md):** one chapter a day, a mock interview every week, checkboxes to tick in your fork, and all 264 interview questions as an [Anki flashcard deck](STUDY_PLAN.md#flashcards).
 
 Shorter routes:
 

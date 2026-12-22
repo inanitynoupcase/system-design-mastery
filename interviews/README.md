@@ -4,7 +4,7 @@ Eleven classic system design interview questions, each answered the way a strong
 
 | # | Prompt | Chapters it draws on |
 |---|---|---|
-| 1 | [Design a rate limiter](01-rate-limiter.md) | 01, 13, 04 |
+| 1 | [Design a rate limiter](01-rate-limiter.md) | 01, 13, 04, 33 |
 | 2 | [Design TinyURL](02-url-shortener.md) | 05, 02, 12, 01, 20, 21, 27 |
 | 3 | [Design a distributed cache](03-distributed-cache.md) | 02, 03, 15, 17, 20 |
 | 4 | [Design a key-value store](04-key-value-store.md) | 03, 08, 11, 27, 15, 17, 18, 19, 29 |
