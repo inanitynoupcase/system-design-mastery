@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 610" width="900" height="610" role="img" aria-label="Saving an order and telling shipping, with a crash between two separate writes 1% of the time over 5,000 orders: committing then publishing left 47 orders never shipped; publishing then committing shipped 47 orders that were never saved; an outbox, written in the same local transaction as the order and published by a relay, lost 0 and sent 49 repeats that shipping ignored. A checkout saga runs create order, reserve stock, charge card and confirm, each with an undo. Without undo, 258 lamps vanished and 758 orders stayed pending; with undo, 0 and 0. With 50 checkouts at once, 6 customers who could pay were refused while 6 lamps ended up unsold.">
+<rect width="900" height="610" rx="12" fill="#0B0D10" stroke="#262B33" stroke-width="1.5"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<text x="40" y="44" font-size="20" fill="#ECE8E1" font-weight="700" xml:space="preserve">Many services, no shared transaction</text>
+<text x="40" y="70" font-size="14" fill="#8B919B" xml:space="preserve">Simulated: 5,000 orders with crashes, and 2,000 checkouts across three services.</text>
+<text x="40" y="108" font-size="16" fill="#ECE8E1" font-weight="700" xml:space="preserve">Save the order and tell shipping</text>
+<rect x="40" y="124" width="250" height="92" rx="6" fill="#12151A" stroke="#3DD6B5" stroke-width="1.5"/>
+<text x="56" y="148" font-size="14" fill="#8B919B" xml:space="preserve">one local transaction</text>
+<text x="56" y="172" font-size="15" fill="#ECE8E1" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">order o42 = placed</text>
+<text x="56" y="196" font-size="15" fill="#ECE8E1" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">outbox  += o42</text>
+<line x1="290" y1="170" x2="340" y2="170" stroke="#3DD6B5" stroke-width="1.5"/>
+<rect x="340" y="140" width="110" height="60" rx="6" fill="#12151A" stroke="#262B33" stroke-width="1.5"/>
+<text x="356" y="175" font-size="15" fill="#ECE8E1" font-weight="700" xml:space="preserve">relay</text>
+<line x1="450" y1="170" x2="500" y2="170" stroke="#3DD6B5" stroke-width="1.5"/>
+<rect x="500" y="140" width="110" height="60" rx="6" fill="#12151A" stroke="#262B33" stroke-width="1.5"/>
+<text x="516" y="175" font-size="15" fill="#ECE8E1" font-weight="700" xml:space="preserve">queue</text>
+<line x1="610" y1="170" x2="660" y2="170" stroke="#3DD6B5" stroke-width="1.5"/>
+<rect x="660" y="140" width="200" height="60" rx="6" fill="#12151A" stroke="#262B33" stroke-width="1.5"/>
+<text x="676" y="165" font-size="15" fill="#ECE8E1" font-weight="700" xml:space="preserve">shipping</text>
+<text x="676" y="187" font-size="14" fill="#8B919B" xml:space="preserve">ignores repeats</text>
+<text x="40" y="244" font-size="14" fill="#8B919B" xml:space="preserve">A crash between two separate writes, 1% of the time:</text>
+<text x="40" y="268" font-size="15" fill="#FF5A4E" xml:space="preserve">commit, then publish: 47 orders never shipped</text>
+<text x="40" y="292" font-size="15" fill="#FF5A4E" xml:space="preserve">publish, then commit: 47 shipments for orders never saved</text>
+<text x="40" y="316" font-size="15" fill="#3DD6B5" xml:space="preserve">outbox: 0 lost, 49 repeats sent and ignored</text>
+<line x1="40" y1="340" x2="860" y2="340" stroke="#262B33" stroke-width="1.5"/>
+<text x="40" y="372" font-size="16" fill="#ECE8E1" font-weight="700" xml:space="preserve">A checkout saga: each step is a local transaction with an undo</text>
+<rect x="40" y="388" width="190" height="64" rx="6" fill="#12151A" stroke="#262B33" stroke-width="1.5"/>
+<text x="54" y="414" font-size="15" fill="#ECE8E1" font-weight="700" xml:space="preserve">create order</text>
+<text x="54" y="438" font-size="14" fill="#8B919B" xml:space="preserve">undo: cancel it</text>
+<rect x="250" y="388" width="190" height="64" rx="6" fill="#12151A" stroke="#262B33" stroke-width="1.5"/>
+<text x="264" y="414" font-size="15" fill="#ECE8E1" font-weight="700" xml:space="preserve">reserve stock</text>
+<text x="264" y="438" font-size="14" fill="#8B919B" xml:space="preserve">undo: release it</text>
+<line x1="230" y1="420" x2="250" y2="420" stroke="#8B919B" stroke-width="1.5"/>
+<rect x="460" y="388" width="190" height="64" rx="6" fill="#12151A" stroke="#FFB224" stroke-width="1.5"/>
+<text x="474" y="414" font-size="15" fill="#ECE8E1" font-weight="700" xml:space="preserve">charge card</text>
+<text x="474" y="438" font-size="14" fill="#8B919B" xml:space="preserve">undo: refund it</text>
+<line x1="440" y1="420" x2="460" y2="420" stroke="#8B919B" stroke-width="1.5"/>
+<rect x="670" y="388" width="190" height="64" rx="6" fill="#12151A" stroke="#262B33" stroke-width="1.5"/>
+<text x="684" y="414" font-size="15" fill="#ECE8E1" font-weight="700" xml:space="preserve">confirm</text>
+<line x1="650" y1="420" x2="670" y2="420" stroke="#8B919B" stroke-width="1.5"/>
+<text x="40" y="480" font-size="14" fill="#ECE8E1" xml:space="preserve">Card declined at step 3: undo step 2, then step 1, newest first.</text>
+<text x="40" y="508" font-size="15" fill="#FF5A4E" xml:space="preserve">Without undo: 258 lamps vanished and 758 orders stayed pending.</text>
+<text x="40" y="532" font-size="15" fill="#3DD6B5" xml:space="preserve">With undo: 0 and 0.</text>
+<text x="40" y="560" font-size="15" fill="#ECE8E1" xml:space="preserve">But no isolation: 50 checkouts at once refused 6 customers who could pay,</text>
+<text x="40" y="584" font-size="15" fill="#ECE8E1" xml:space="preserve">while lamps held by doomed checkouts came back too late and 6 went unsold.</text>
+</g>
+</svg>

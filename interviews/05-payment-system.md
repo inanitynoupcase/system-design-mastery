@@ -42,6 +42,9 @@ The client creates one key per order and reuses it on every retry. The server cl
 **Never lose a payment.** ([chapter 06](../06-message-queue/))
 Card calls go through a queue with at-least-once delivery. A crashed worker's message reappears after the visibility timeout, and failures that never succeed go to a dead-letter queue for a human. Since delivery is at least once, the worker must be idempotent too.
 
+**Getting the event onto the queue, and undoing a half-done checkout.** ([chapter 34](../34-sagas-and-outbox/))
+Saving a payment and then publishing "payment captured" is a dual write: a crash between them loses the event. In the chapter 34 demo, 47 of 5,000 orders were never announced at a 1% crash rate; publishing first instead announced 47 that were never saved. Write the event into an outbox table in the same transaction as the payment, and let a relay publish it: 0 lost, and 49 repeats the idempotent consumer ignored. Checkout itself spans stock, payments and orders, so run it as a saga: if the card is declined, release the reserved stock and cancel the order. Without those compensations, 258 lamps stayed reserved for declined cards.
+
 **The ledger.** ([chapter 14](../14-event-sourcing/))
 Store payments as an event-sourced ledger: append-only, never updated. The balance and status are projections, and every change has a record of why. Use optimistic concurrency per order: in the chapter 14 demo, two servers acting on the same version overdrew an account without the check, and with it the second decision was refused.
 

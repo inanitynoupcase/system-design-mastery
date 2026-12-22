@@ -4,13 +4,13 @@
 
 **Most system design resources tell you how things work. This one lets you run them.**
 
-33 core system design concepts, each as roughly 150 lines of readable Python that you run with one command, and that **shows you the idea working**: the double charge an idempotency key prevents, the 80% of keys that move when you add a server to `hash % N`, the committed write a Raft cluster refuses to lose. Each chapter then tells you what real systems do differently, and what interviewers will ask you about it.
+34 core system design concepts, each as roughly 150 lines of readable Python that you run with one command, and that **shows you the idea working**: the double charge an idempotency key prevents, the 80% of keys that move when you add a server to `hash % N`, the committed write a Raft cluster refuses to lose. Each chapter then tells you what real systems do differently, and what interviewers will ask you about it.
 
 - **Runnable, not just readable.** `python demo.py` prints the concept happening. No frameworks, no `pip install`: Python 3.11+ standard library only.
 - **Every number is real.** CI checks each README's output against a fresh run on Linux and Windows on every push, and on macOS daily. Nothing is typed by hand.
-- **Built for interviews.** 264 interview questions (8 per chapter), each with an answer hint and the follow-up you'll likely get next, plus 11 full mock interviews, a 132-question terminal quiz, a [4-week study plan](STUDY_PLAN.md) and the questions as [Anki flashcards](STUDY_PLAN.md#flashcards).
+- **Built for interviews.** 272 interview questions (8 per chapter), each with an answer hint and the follow-up you'll likely get next, plus 11 full mock interviews, a 136-question terminal quiz, a [4-week study plan](STUDY_PLAN.md) and the questions as [Anki flashcards](STUDY_PLAN.md#flashcards).
 - **Sourced.** Every claim about Redis, Stripe, Cassandra, AWS, Raft and the rest links to a primary source: official docs, the original paper, or the engineering blog.
-- **Tested.** 675 unit tests, including property tests ("a hash ring only moves keys to the new node") and chaos tests ("no two Raft nodes ever apply different commands").
+- **Tested.** 688 unit tests, including property tests ("a hash ring only moves keys to the new node") and chaos tests ("no two Raft nodes ever apply different commands").
 
 > Preparing for an interview, now or one day? Star the repo so it's one click away the week before yours. It also helps the next person preparing find it.
 
@@ -72,6 +72,7 @@ Then run `cd 03-consistent-hashing && python demo.py` in its terminal.
 | 11 | [Write-Ahead Log](11-write-ahead-log/) | Every acknowledged write survives a crash, a half-written record is cut off safely, and damage mid-log stops start-up instead of deleting 6 good records |
 | 28 | [Transactions & Isolation](28-transactions-and-isolation/) | Two people buy the last of 10 seats and snapshot isolation sells 11; of 86 ways to overlap two transactions, read committed gets 57 wrong, snapshot 36 and serializable 0, for 1.6% of payments run twice |
 | 14 | [Event Sourcing](14-event-sourcing/) | Two servers overdraw an account to -50 without a version check; with one, the second withdrawal is re-decided and refused |
+| 34 | [Sagas & the Outbox](34-sagas-and-outbox/) | At a 1% crash rate, saving then publishing lost 47 of 5,000 order events; an outbox lost 0 and sent 49 repeats that shipping ignored. A checkout saga without undo left 258 lamps reserved for declined cards |
 | 19 | [Database Replication](19-database-replication/) | Reading 50 ms after a write, 101 of 200 users saw stale data on a replica; async failover lost 3 confirmed writes, semi-sync 27 when its acking replica died too |
 | 29 | [CAP & Quorums](29-cap-and-quorums/) | With 3 replicas and no leader, R=1 W=1 served 1,160 stale reads in 20,000 requests and R=2 W=2 none, for 22 refusals and a p99 read of 58 ms instead of 7; in a network split, R=1 W=1 lost a write its client was told was saved |
 | 23 | [Stream Processing & Windowing](23-stream-windowing/) | Counting by arrival time puts 3,148 taps in the wrong minute; a 30 s watermark makes first results 96.7% complete, and allowed lateness makes every count exact |
@@ -112,7 +113,7 @@ Each prompt has a **full 45-minute mock interview** in [`interviews/`](interview
 | ["Design TinyURL"](interviews/02-url-shortener.md) | 05, 02, 12, 01, 20, 21, 27 | Base62, collision maths, enumeration attacks, 301 vs. 302, caching the read path, sharding the store, what random codes cost an index, CDN cache keys, stampedes on viral links |
 | ["Design a distributed cache"](interviews/03-distributed-cache.md) | 02, 03, 15, 17, 20 | Eviction, consistent hashing with virtual nodes, hot keys, membership by gossip, repairing replicas, stampede defences, write-through vs. write-back |
 | ["Design a key-value store"](interviews/04-key-value-store.md) (Dynamo, Cassandra) | 03, 08, 11, 27, 15, 17, 18, 19, 29 | Partitioning, LSM trees against B-trees, Bloom filters on the read path, durability, failure detection, anti-entropy, consensus, stale replica reads, quorums and CAP |
-| ["Design a payment system"](interviews/05-payment-system.md) | 13, 06, 14, 28, 09, 19, 24 | Idempotency keys, at-least-once delivery, an event-sourced ledger, optimistic concurrency, isolation levels, fencing, replication modes for the ledger, tracing a slow checkout |
+| ["Design a payment system"](interviews/05-payment-system.md) | 13, 06, 34, 14, 28, 09, 19, 24 | Idempotency keys, at-least-once delivery, the outbox and checkout sagas, an event-sourced ledger, optimistic concurrency, isolation levels, fencing, replication modes for the ledger, tracing a slow checkout |
 | ["Design a notification or email service"](interviews/06-notification-service.md) | 06, 13, 07, 01, 23, 24 | Queues and fan-out, dead-letter queues, retries with jitter, breakers on flaky providers, tracing a lost message, late webhooks |
 | ["Design nearby drivers"](interviews/07-nearby-drivers.md) (Uber, Yelp) | 16, 12, 02, 23 | Geohash cells and neighbours, sharding by region, caching hot areas, moving objects, late and out-of-order pings |
 | ["Design a job scheduler"](interviews/08-job-scheduler.md) | 09, 10, 06, 13 | Leases and fencing so a job runs once, electing the scheduler, queues for the work |
@@ -127,11 +128,11 @@ python quiz.py        # 10 random questions across all chapters
 python quiz.py 03     # every question for one chapter
 ```
 
-A 132-question multiple-choice quiz (4 per chapter, separate from the 264 interview questions), each with an explanation and the chapter to reread if you miss it. Every chapter also has two hands-on challenges: build the feature, then run `python challenges.py` to check it.
+A 136-question multiple-choice quiz (4 per chapter, separate from the 272 interview questions), each with an explanation and the chapter to reread if you miss it. Every chapter also has two hands-on challenges: build the feature, then run `python challenges.py` to check it.
 
 ## Night-before cheat sheet
 
-[CHEATSHEET.md](CHEATSHEET.md) puts all 33 chapters on one page: the idea, the trade-off, the number to remember from each demo, and the interview question it answers.
+[CHEATSHEET.md](CHEATSHEET.md) puts all 34 chapters on one page: the idea, the trade-off, the number to remember from each demo, and the interview question it answers.
 
 [NUMBERS.md](NUMBERS.md) is the page of figures for estimates: latencies, powers of two, requests per day to per second, and the downtime each nine allows. A test recalculates every computed figure on it.
 
@@ -150,7 +151,7 @@ A 132-question multiple-choice quiz (4 per chapter, separate from the 264 interv
 
 ## How to study
 
-**Have a month? Follow the [4-week study plan](STUDY_PLAN.md):** one chapter a day, a mock interview every week, checkboxes to tick in your fork, and all 264 interview questions as an [Anki flashcard deck](STUDY_PLAN.md#flashcards).
+**Have a month? Follow the [4-week study plan](STUDY_PLAN.md):** one chapter a day, a mock interview every week, checkboxes to tick in your fork, and all 272 interview questions as an [Anki flashcard deck](STUDY_PLAN.md#flashcards).
 
 Shorter routes:
 
