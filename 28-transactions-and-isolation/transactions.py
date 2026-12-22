@@ -143,9 +143,9 @@ class Transaction:
             return True  # both wrote the same key: committing would erase the other's change
         if self.level < Isolation.SERIALIZABLE:
             return False
-        # Our writes were decided from what we read. If any of it changed, the decision is stale.
-        # A new key counts if it matches a scan, even though there was no row to read back then.
-        return any(map(changed, self._read_keys)) or any(
+        # Our writes were decided from what we read; if any of it changed, the decision is stale.
+        # A new key counts if it matches a scan. No scans: don't walk every key in the database.
+        return any(map(changed, self._read_keys)) or bool(self._scanned) and any(
             changed(key) for key in self.db.keys() if key.startswith(tuple(self._scanned)))
 
 

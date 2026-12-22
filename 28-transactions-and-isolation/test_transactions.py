@@ -5,6 +5,7 @@ from __future__ import annotations
 import random
 import unittest
 from itertools import permutations
+from typing import Any
 
 from transactions import (Conflict, Database, Isolation, Program, Rollback, count_steps,
                           count_wrong, every_schedule, run)
@@ -144,6 +145,28 @@ class ConflictTest(unittest.TestCase):
         writer.commit()
         self.assertEqual(reader.get("a"), 1)
         reader.commit()
+
+
+class CountingDatabase(Database):
+    def __init__(self, data: dict[str, Any]) -> None:
+        super().__init__(data)
+        self.key_walks = 0
+
+    def keys(self) -> list[str]:
+        self.key_walks += 1
+        return super().keys()
+
+
+class CommitCostTest(unittest.TestCase):
+    def test_a_commit_without_scans_never_walks_every_key(self) -> None:
+        # Regression: every serializable commit used to loop over every key in the database,
+        # so 5,000 commits took minutes in chapter 34.
+        db = CountingDatabase({f"k{i}": i for i in range(100)})
+        txn = db.begin(Isolation.SERIALIZABLE)
+        txn.get("k1")
+        txn.put("k1", 0)
+        txn.commit()
+        self.assertEqual(db.key_walks, 0)
 
 
 class RunTest(unittest.TestCase):
