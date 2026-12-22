@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 604" width="900" height="604" role="img" aria-label="The same field as JSON, quote total_cents quote colon 12345, takes 19 bytes; as a protobuf-style binary field, field 3 then 12345, it takes 3 bytes. An average order was 119.4 bytes as JSON and 59.9 as binary; compressed in bulk, 14,081 against 12,886 bytes for 1,000 orders. When a newer writer changes the schema, an old reader asking for total_cents gets: after adding a field, the right value both ways; after a rename, JSON finds it missing and binary gets the right value; after reusing a field number, JSON finds it missing and binary gets a wrong value with no error; after changing its type, JSON gets a wrong type and binary refuses. A page making 100 calls with a 50 millisecond round trip finished in 1.19 seconds over 6 HTTP/1.1 connections and 0.08 seconds over one HTTP/2 connection; when the first call took 1 second, 1.35 and 1.05 seconds.">
+<rect width="900" height="604" rx="12" fill="#0B0D10" stroke="#262B33" stroke-width="1.5"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<text x="40" y="44" font-size="20" fill="#ECE8E1" font-weight="700" xml:space="preserve">REST and gRPC: what differs on the wire</text>
+<text x="40" y="70" font-size="14" fill="#8B919B" xml:space="preserve">Simulated: 1,000 generated orders, and a page that makes 100 calls.</text>
+<text x="40" y="108" font-size="16" fill="#ECE8E1" font-weight="700" xml:space="preserve">The same field, two encodings</text>
+<rect x="40" y="122" width="400" height="52" rx="6" fill="#12151A" stroke="#262B33" stroke-width="1.5"/>
+<text x="56" y="154" font-size="15" fill="#ECE8E1" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">"total_cents":12345</text>
+<text x="424" y="154" font-size="14" fill="#8B919B" text-anchor="end" xml:space="preserve">19 bytes</text>
+<rect x="460" y="122" width="400" height="52" rx="6" fill="#12151A" stroke="#3DD6B5" stroke-width="1.5"/>
+<text x="476" y="154" font-size="15" fill="#ECE8E1" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">18 b9 60</text>
+<text x="844" y="154" font-size="14" fill="#8B919B" text-anchor="end" xml:space="preserve">field 3, then 12345: 3 bytes</text>
+<text x="40" y="200" font-size="14" fill="#ECE8E1" xml:space="preserve">Average order: 119.4 bytes as JSON, 59.9 as binary. Compressed in bulk: 14,081 against 12,886.</text>
+<line x1="40" y1="222" x2="860" y2="222" stroke="#262B33" stroke-width="1.5"/>
+<text x="40" y="252" font-size="16" fill="#ECE8E1" font-weight="700" xml:space="preserve">A newer writer changes the schema; the old reader asks for total_cents</text>
+<text x="260" y="278" font-size="14" fill="#8B919B" xml:space="preserve">JSON (by name)</text>
+<text x="560" y="278" font-size="14" fill="#8B919B" xml:space="preserve">binary (by number)</text>
+<text x="40" y="302" font-size="15" fill="#ECE8E1" xml:space="preserve">add a field</text>
+<text x="260" y="302" font-size="15" fill="#3DD6B5" xml:space="preserve">right value</text>
+<text x="560" y="302" font-size="15" fill="#3DD6B5" xml:space="preserve">right value</text>
+<text x="40" y="328" font-size="15" fill="#ECE8E1" xml:space="preserve">rename a field</text>
+<text x="260" y="328" font-size="15" fill="#FFB224" xml:space="preserve">missing: reader can tell</text>
+<text x="560" y="328" font-size="15" fill="#3DD6B5" xml:space="preserve">right value</text>
+<text x="40" y="354" font-size="15" fill="#ECE8E1" xml:space="preserve">reuse a field number</text>
+<text x="260" y="354" font-size="15" fill="#FFB224" xml:space="preserve">missing: reader can tell</text>
+<text x="560" y="354" font-size="15" fill="#FF5A4E" xml:space="preserve">WRONG VALUE, no error</text>
+<text x="40" y="380" font-size="15" fill="#ECE8E1" xml:space="preserve">change a field's type</text>
+<text x="260" y="380" font-size="15" fill="#FFB224" xml:space="preserve">wrong type: reader can tell</text>
+<text x="560" y="380" font-size="15" fill="#FFB224" xml:space="preserve">error: reader refuses</text>
+<line x1="40" y1="406" x2="860" y2="406" stroke="#262B33" stroke-width="1.5"/>
+<text x="40" y="436" font-size="16" fill="#ECE8E1" font-weight="700" xml:space="preserve">100 calls, 50 ms round trip: when the page is done</text>
+<text x="40" y="467" font-size="15" fill="#ECE8E1" xml:space="preserve">HTTP/1.1, 6 connections</text>
+<rect x="260.0" y="452.0" width="352.6" height="18.0" rx="3" fill="#3DD6B5"/>
+<text x="620.5925925925926" y="466" font-size="14" fill="#ECE8E1" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">1.19 s</text>
+<rect x="260.0" y="476.0" width="400.0" height="18.0" rx="3" fill="#FFB224"/>
+<text x="668.0" y="490" font-size="14" fill="#ECE8E1" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">1.35 s</text>
+<text x="40" y="525" font-size="15" fill="#ECE8E1" xml:space="preserve">HTTP/2, 1 connection</text>
+<rect x="260.0" y="510.0" width="23.7" height="18.0" rx="3" fill="#3DD6B5"/>
+<text x="291.7037037037037" y="524" font-size="14" fill="#ECE8E1" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">0.08 s</text>
+<rect x="260.0" y="534.0" width="311.1" height="18.0" rx="3" fill="#FFB224"/>
+<text x="579.1111111111111" y="548" font-size="14" fill="#ECE8E1" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">1.05 s</text>
+<rect x="260.0" y="568.0" width="14.0" height="14.0" rx="3" fill="#3DD6B5"/>
+<text x="282" y="580" font-size="14" fill="#ECE8E1" xml:space="preserve">all calls fast</text>
+<rect x="420.0" y="568.0" width="14.0" height="14.0" rx="3" fill="#FFB224"/>
+<text x="442" y="580" font-size="14" fill="#ECE8E1" xml:space="preserve">first call takes 1 s</text>
+</g>
+</svg>

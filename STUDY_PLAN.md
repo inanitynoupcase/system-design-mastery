@@ -67,7 +67,8 @@ Then review your [flashcards](#flashcards) for the day: about 10 minutes.
 - [ ] [31 SQL vs NoSQL Modelling](31-sql-vs-nosql-modelling/): store one shop as tables and as documents and count what each read and write costs. Then reread the [news feed mock interview](interviews/11-news-feed.md).
 - [ ] [32 DNS and Service Discovery](32-dns-and-service-discovery/): how a name becomes an address, what a TTL costs when a server dies, and how leases keep a registry fresh. Then reread the [coordination service mock interview](interviews/09-coordination-service.md).
 - [ ] [33 Overload and Load Shedding](33-overload-and-load-shedding/): why a server past capacity does more work and delivers less, and how a short queue and capped retries keep it up. Then reread the [rate limiter mock interview](interviews/01-rate-limiter.md).
-- [ ] [34 Sagas and the Outbox](34-sagas-and-outbox/): why saving then publishing loses events, how an outbox fixes it, and how a saga undoes a half-finished checkout. Then reread the [payment system mock interview](interviews/05-payment-system.md). New chapters are added to this list as they're published.
+- [ ] [34 Sagas and the Outbox](34-sagas-and-outbox/): why saving then publishing loses events, how an outbox fixes it, and how a saga undoes a half-finished checkout. Then reread the [payment system mock interview](interviews/05-payment-system.md).
+- [ ] [35 REST vs gRPC](35-rest-vs-grpc/): what actually differs between JSON over HTTP/1.1 and protobuf over HTTP/2, in bytes, schema changes and call times. Then reread the [news feed mock interview](interviews/11-news-feed.md). New chapters are added to this list as they're published.
 - [ ] The [news feed mock interview](interviews/11-news-feed.md), now that chapter 26 is done, then [Design 04: news feed](designs/04-news-feed/): "design Twitter's timeline" run three ways, push, pull and the hybrid, on the same traffic. Change one constant and watch the cost move between writes and reads.
 - [ ] The full quiz, a few times: `python quiz.py` asks 10 random questions across all chapters.
 - [ ] The second challenge in every chapter where you only did one.
@@ -77,13 +78,13 @@ Short on time? The README's [How to study](README.md#how-to-study) section has a
 
 ## Flashcards
 
-[`flashcards/system-design-mastery.tsv`](flashcards/system-design-mastery.tsv) holds all 272 interview questions from the chapters as an [Anki](https://apps.ankiweb.net/) deck. Anki is a free flashcard app that shows you each card again just before you'd forget it, which is a technique called **spaced repetition**. Each card has the question on the front and the answer hint on the back, plus the follow-up you'll likely get next.
+[`flashcards/system-design-mastery.tsv`](flashcards/system-design-mastery.tsv) holds all 280 interview questions from the chapters as an [Anki](https://apps.ankiweb.net/) deck. Anki is a free flashcard app that shows you each card again just before you'd forget it, which is a technique called **spaced repetition**. Each card has the question on the front and the answer hint on the back, plus the follow-up you'll likely get next.
 
 To import it:
 
 1. Download the file: open it on GitHub, then click the download button (Download raw file).
 2. In Anki (version 2.1.54 or later), choose **File**, then **Import**, and pick the file. The file tells Anki its layout, so the deck ("System Design Mastery"), the columns and the tags are filled in for you. Click **Import**.
 
-Every card is tagged with its chapter (`ch01` to `ch34`). To study only this week's chapters, use Anki's **Custom Study** with those tags, or make a filtered deck from a search such as `tag:ch03 or tag:ch12`.
+Every card is tagged with its chapter (`ch01` to `ch35`). To study only this week's chapters, use Anki's **Custom Study** with those tags, or make a filtered deck from a search such as `tag:ch03 or tag:ch12`.
 
 The deck is generated from the chapter READMEs by `python scripts/make_flashcards.py`, and a test fails if they ever drift apart, so the cards always match the chapters.

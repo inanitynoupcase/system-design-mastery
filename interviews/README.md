@@ -14,7 +14,7 @@ Eleven classic system design interview questions, each answered the way a strong
 | 8 | [Design a job scheduler](08-job-scheduler.md) | 09, 10, 06, 13 |
 | 9 | [Design a coordination service](09-coordination-service.md) | 10, 18, 09, 32, 30, 11, 19 |
 | 10 | [Design a chat app](10-chat-app.md) | 06, 04, 12, 13, 19, 21, 22 |
-| 11 | [Design a news feed](11-news-feed.md) | 06, 02, 12, 03, 20, 21, 26, 31 |
+| 11 | [Design a news feed](11-news-feed.md) | 06, 02, 12, 03, 20, 21, 26, 31, 35 |
 
 ## How to use these
 

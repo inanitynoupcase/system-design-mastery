@@ -56,6 +56,9 @@ A queue delivers at least once: in the chapter 06 demo, a crash before the ack m
 **Timelines hold IDs, not copies.** ([chapter 31](../31-sql-vs-nosql-modelling/))
 A timeline is a denormalized view: a copy of data, shaped for one screen. Copying whole posts into it would make a read one lookup, but every edit, delete or name change would then have to reach every copy. In the chapter 31 demo, renaming a customer was 1 write when the name was stored once and 23.1 when it was copied into each order; with 50 customers holding the same 20,000 orders it was 422.7. A post seen by millions is far worse. So copy only the IDs, which never change, and fetch bodies by ID at read time: one extra lookup per page buys edits that touch one row.
 
+**Fetching 50 post bodies without 50 waits.** ([chapter 35](../35-rest-vs-grpc/))
+Since timelines hold IDs, one page read becomes many body lookups between services. Over HTTP/1.1, each connection carries one call at a time: in the chapter 35 model, 100 calls took 1.19 s over a pool of 6 connections and 0.08 s multiplexed on one HTTP/2 connection, as gRPC uses. Either multiplex, or offer a batch call that takes all 50 IDs at once. A binary schema also halved the size of each order in that demo (59.9 bytes against 119.4 as JSON), though batch compression narrowed it to 12,886 against 14,081.
+
 **Keep timelines for active users only.** ([chapter 02](../02-lru-cache/))
 Most users don't read on a given day, so writing their timelines is wasted work. Keep timelines in an LRU cache and skip fan-out for anyone not in it: in the Design 04 demo, push skipped 734,278 deliveries to users who hadn't read lately, and the 26% of reads that missed rebuilt their timeline from the post lists. Skewed access is what makes a small cache work: in the chapter 02 demo, caching 1% of the keys answered 21% of requests, and 20% of the keys answered 69%. Because the post lists are the truth, a lost timeline costs a rebuild, not data.
 
