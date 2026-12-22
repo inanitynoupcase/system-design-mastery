@@ -39,6 +39,9 @@ Randomized election timeouts prevent split votes: with identical timeouts, 100 o
 **Leases and locks.** ([chapter 09](../09-distributed-lock/))
 Leases are commands in the log, so every node agrees on who holds what. Return a fencing token with each lease (the log index works well), so services protected by the lock can reject a paused old holder.
 
+**Service membership is one lease per instance.** ([chapter 32](../32-dns-and-service-discovery/))
+Each instance registers its address under a lease and renews it with a heartbeat. A crash stops the heartbeats, and the instance drops out when the lease runs out; a clean shutdown deregisters at once. In the chapter 32 demo, a 15 s lease dropped a crashed instance after 9 s with 177 failed requests, a clean shutdown failed 0, and DNS with a 60 s TTL failed 1,019. The lease is the knob: at 90 s it failed 1,448, worse than DNS. Don't let every client ask on every request (90,000 lookups in that demo): clients cache the list and watch for changes.
+
 **"Survives two failures" assumes the failures are independent.** ([chapter 30](../30-availability-and-failover/))
 Five nodes survive any two failing on their own. They don't survive one bad config pushed to all five, or all five in one rack. In the chapter 30 simulation, two servers that the textbook formula put at 8.3 minutes down a year lost 218.2, and 178.2 of those came from failures that hit both servers at once. A third server saved 9.5 minutes; halving the shared failures saved 84.9. So place the nodes in separate failure zones, and roll out changes, including to the service's own config, one node at a time.
 

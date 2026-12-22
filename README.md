@@ -4,13 +4,13 @@
 
 **Most system design resources tell you how things work. This one lets you run them.**
 
-31 core system design concepts, each as roughly 150 lines of readable Python that you run with one command, and that **shows you the idea working**: the double charge an idempotency key prevents, the 80% of keys that move when you add a server to `hash % N`, the committed write a Raft cluster refuses to lose. Each chapter then tells you what real systems do differently, and what interviewers will ask you about it.
+32 core system design concepts, each as roughly 150 lines of readable Python that you run with one command, and that **shows you the idea working**: the double charge an idempotency key prevents, the 80% of keys that move when you add a server to `hash % N`, the committed write a Raft cluster refuses to lose. Each chapter then tells you what real systems do differently, and what interviewers will ask you about it.
 
 - **Runnable, not just readable.** `python demo.py` prints the concept happening. No frameworks, no `pip install`: Python 3.11+ standard library only.
 - **Every number is real.** CI checks each README's output against a fresh run on Linux and Windows on every push, and on macOS daily. Nothing is typed by hand.
-- **Built for interviews.** 248 interview questions (8 per chapter), each with an answer hint and the follow-up you'll likely get next, plus 11 full mock interviews, a 124-question terminal quiz, a [4-week study plan](STUDY_PLAN.md) and the questions as [Anki flashcards](STUDY_PLAN.md#flashcards).
+- **Built for interviews.** 256 interview questions (8 per chapter), each with an answer hint and the follow-up you'll likely get next, plus 11 full mock interviews, a 128-question terminal quiz, a [4-week study plan](STUDY_PLAN.md) and the questions as [Anki flashcards](STUDY_PLAN.md#flashcards).
 - **Sourced.** Every claim about Redis, Stripe, Cassandra, AWS, Raft and the rest links to a primary source: official docs, the original paper, or the engineering blog.
-- **Tested.** 648 unit tests, including property tests ("a hash ring only moves keys to the new node") and chaos tests ("no two Raft nodes ever apply different commands").
+- **Tested.** 663 unit tests, including property tests ("a hash ring only moves keys to the new node") and chaos tests ("no two Raft nodes ever apply different commands").
 
 > Preparing for an interview, now or one day? Star the repo so it's one click away the week before yours. It also helps the next person preparing find it.
 
@@ -84,6 +84,7 @@ Then run `cd 03-consistent-hashing && python demo.py` in its terminal.
 | 15 | [Gossip Protocol](15-gossip-protocol/) | 10,000 nodes learn an update in 11 rounds at 2 messages per node per round, even with 30% message loss and 20% of nodes dead |
 | 17 | [Merkle Trees](17-merkle-trees/) | 47 hash comparisons find 3 differences among 100,000 keys, and one hashing shortcut lets a forged dataset match the real root |
 | 18 | [Raft Consensus](18-raft-consensus/) | In 200 randomized crash-and-partition runs: 0 safety violations with Raft's voting rule, 143 without it |
+| 32 | [DNS & Service Discovery](32-dns-and-service-discovery/) | When a server dies, a 5 s TTL failed 1,595 requests and sent 18,030 queries to the name server; 3,600 s failed 51,447 and sent 75. A registry with 15 s leases dropped a crashed instance in 9 s; a clean shutdown failed 0 |
 
 ### Part 5 · Security
 
@@ -114,7 +115,7 @@ Each prompt has a **full 45-minute mock interview** in [`interviews/`](interview
 | ["Design a notification or email service"](interviews/06-notification-service.md) | 06, 13, 07, 01, 23, 24 | Queues and fan-out, dead-letter queues, retries with jitter, breakers on flaky providers, tracing a lost message, late webhooks |
 | ["Design nearby drivers"](interviews/07-nearby-drivers.md) (Uber, Yelp) | 16, 12, 02, 23 | Geohash cells and neighbours, sharding by region, caching hot areas, moving objects, late and out-of-order pings |
 | ["Design a job scheduler"](interviews/08-job-scheduler.md) | 09, 10, 06, 13 | Leases and fencing so a job runs once, electing the scheduler, queues for the work |
-| ["Design a config or coordination service"](interviews/09-coordination-service.md) | 10, 18, 09, 30, 11, 19 | Terms and majorities, log replication, odd cluster sizes, leases built on consensus, failures that hit every node at once, why async replication isn't enough |
+| ["Design a config or coordination service"](interviews/09-coordination-service.md) | 10, 18, 09, 32, 30, 11, 19 | Terms and majorities, log replication, odd cluster sizes, leases built on consensus, service discovery with leases, failures that hit every node at once, why async replication isn't enough |
 | ["Design a chat or messaging app"](interviews/10-chat-app.md) | 06, 04, 12, 13, 19, 21, 22 | Per-conversation ordering, connection balancing, sharding by user, duplicate-safe delivery, read-your-writes, media on a CDN, history search |
 | ["Design a news feed"](interviews/11-news-feed.md) (Twitter, Instagram) | 06, 02, 12, 03, 20, 21, 26, 31 | Push vs. pull vs. hybrid fan-out, the celebrity problem, timelines as a cache of post IDs rather than copies, caching only active users, sharding by user, hot post lists, sizing the fan-out workers |
 
@@ -125,11 +126,11 @@ python quiz.py        # 10 random questions across all chapters
 python quiz.py 03     # every question for one chapter
 ```
 
-A 124-question multiple-choice quiz (4 per chapter, separate from the 248 interview questions), each with an explanation and the chapter to reread if you miss it. Every chapter also has two hands-on challenges: build the feature, then run `python challenges.py` to check it.
+A 128-question multiple-choice quiz (4 per chapter, separate from the 256 interview questions), each with an explanation and the chapter to reread if you miss it. Every chapter also has two hands-on challenges: build the feature, then run `python challenges.py` to check it.
 
 ## Night-before cheat sheet
 
-[CHEATSHEET.md](CHEATSHEET.md) puts all 31 chapters on one page: the idea, the trade-off, the number to remember from each demo, and the interview question it answers.
+[CHEATSHEET.md](CHEATSHEET.md) puts all 32 chapters on one page: the idea, the trade-off, the number to remember from each demo, and the interview question it answers.
 
 [NUMBERS.md](NUMBERS.md) is the page of figures for estimates: latencies, powers of two, requests per day to per second, and the downtime each nine allows. A test recalculates every computed figure on it.
 
@@ -148,13 +149,13 @@ A 124-question multiple-choice quiz (4 per chapter, separate from the 248 interv
 
 ## How to study
 
-**Have a month? Follow the [4-week study plan](STUDY_PLAN.md):** one chapter a day, a mock interview every week, checkboxes to tick in your fork, and all 248 interview questions as an [Anki flashcard deck](STUDY_PLAN.md#flashcards).
+**Have a month? Follow the [4-week study plan](STUDY_PLAN.md):** one chapter a day, a mock interview every week, checkboxes to tick in your fork, and all 256 interview questions as an [Anki flashcard deck](STUDY_PLAN.md#flashcards).
 
 Shorter routes:
 
 - **Interview in two weeks:** 01, 05, 02, 03, 04, 13, 06, 12. Run each demo, then answer that chapter's interview questions out loud before reading the hints.
 - **Fundamentals first:** go in number order. Later chapters import earlier ones (05 uses 02's cache, 12 uses 03's hash, 18 builds on 10's election), so each one builds on what you've already read.
-- **Distributed systems deep dive:** 09, 10, 15, 17, 18, 29, after 03 and 11.
+- **Distributed systems deep dive:** 09, 10, 15, 17, 18, 29, 32, after 03 and 11.
 - **Data at scale:** 31 to choose a data model, 27 and 28 for what happens inside one database, then 19, 20, 21, 22, 23, then 24 to see where a request's time goes.
 - **Security:** 05, then 25: why unguessable IDs aren't the same as access control.
 - **Before any mock interview:** 26, to size the system in the first five minutes and say why you plan for 70% busy, and 30, to say what an availability target really costs.
